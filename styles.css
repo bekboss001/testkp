@@ -1,0 +1,60 @@
+# Контент-план — Craft Lounge & Chill
+
+Интерактивный шаблон контент-плана. Два визуальных варианта (Paper / Noir),
+4 вкладки (Обложка · Стратегия · Таблица · Календарь), drag&drop,
+инлайн-редактирование, фильтры, добавление/удаление строк.
+
+## Структура
+
+```
+content-plan/
+├── index.html          ← главная страница
+├── css/
+│   └── styles.css
+├── js/
+│   ├── data.js              ← данные (рубрики, посты, пиллары)
+│   ├── design-canvas.jsx    ← canvas с двумя вариантами рядом
+│   ├── tweaks-panel.jsx     ← панель Tweaks
+│   ├── plan-app.jsx         ← темы, обложка, стратегия
+│   ├── plan-tabs.jsx        ← таблица + календарь
+│   └── app.jsx              ← корень
+└── README.md
+```
+
+## Как загрузить на сайт
+
+Это **статический** проект — Node.js / бэкенд / сборка не нужны.
+Загрузите всю папку как есть.
+
+### Бесплатно с публичной ссылкой
+- **Netlify Drop** — https://app.netlify.com/drop — перетащите папку.
+- **Vercel** — `vercel deploy` или drag&drop.
+- **Cloudflare Pages** — drag&drop.
+- **GitHub Pages** — закоммитьте папку и включите Pages.
+
+### На свой хостинг
+Загрузите по FTP / SFTP в директорию сайта. Откройте `index.html`.
+
+### Локально
+Открывать `index.html` напрямую через `file://` нельзя — браузер блокирует
+загрузку `.jsx` файлов. Поднимите простой HTTP-сервер:
+
+```bash
+python3 -m http.server 8000
+```
+
+затем откройте http://localhost:8000
+
+## Что где править
+
+- **Темы и публикации** — `js/data.js`.
+- **Цвета и шрифты** — `js/plan-app.jsx`, объекты `FONT_SETS` и `PALETTES`.
+- **Текст обложки и стратегии** — `js/plan-app.jsx`, функции `CoverPaper`, `CoverNoir`, `Strategy`.
+- **Таблица и календарь** — `js/plan-tabs.jsx`.
+- **Дефолтные настройки tweaks** — `js/app.jsx`, объект `TWEAK_DEFAULTS`.
+
+## Зависимости (CDN, нужен интернет)
+
+- React 18.3.1 + React DOM
+- Babel Standalone 7.29.0 (для inline JSX в браузере)
+- Google Fonts: DM Serif Display, Playfair, Source Serif 4, Space Grotesk, Inter, JetBrains Mono, IBM Plex Mono
